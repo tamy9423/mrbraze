@@ -1,0 +1,507 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ── Variables ── */
+:root {
+  --bg:        #0d0b08;
+  --surface:   #15120e;
+  --surface2:  #1e1812;
+  --border:    #3a2e1e;
+  --gold:      #c9932a;
+  --gold-light:#e8b84b;
+  --gold-dim:  #7a5518;
+  --copper:    #b5622a;
+  --text:      #e8dcc8;
+  --text-muted:#8a7860;
+  --red:       #8b2020;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 84px 20px 20px; /* 84px = altura navbar + margen */
+  color: var(--text);
+  font-family: 'Crimson Text', Georgia, serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ── Fondo con textura ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(201,147,42,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 90%, rgba(181,98,42,0.05) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='0.6' fill='%23c9932a' opacity='0.12'/%3E%3Ccircle cx='5' cy='5' r='0.4' fill='%23c9932a' opacity='0.08'/%3E%3Ccircle cx='55' cy='55' r='0.4' fill='%23c9932a' opacity='0.08'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 44px 40px;
+  position: relative;
+  box-shadow:
+    0 0 0 1px rgba(201,147,42,0.08),
+    0 24px 60px rgba(0,0,0,0.7),
+    inset 0 1px 0 rgba(201,147,42,0.12);
+  animation: fadeUp 0.5s ease both;
+}
+
+/* esquinas decorativas */
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--gold-dim);
+  border-style: solid;
+}
+.card::before { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+.card::after  { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+/* ── Logo / cabecera ── */
+.logo-area {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logo-symbol {
+  display: inline-block;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 8px rgba(201,147,42,0.4));
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  text-align: center;
+  margin-bottom: 6px;
+  text-shadow: 0 0 30px rgba(201,147,42,0.3);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+/* ── Separador ornamental ── */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0;
+  color: var(--gold-dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+.ornament::before,
+.ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+/* ── Formulario ── */
+form { display: flex; flex-direction: column; gap: 14px; }
+
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+
+label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+input {
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--surface2);
+  color: var(--text);
+  font-family: 'Crimson Text', serif;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder { color: var(--text-muted); opacity: 0.6; }
+
+input:focus {
+  outline: none;
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 3px rgba(201,147,42,0.08), inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ── Botón principal ── */
+button {
+  padding: 14px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 3px;
+  background: linear-gradient(135deg, #1a1208 0%, #2a1e0a 50%, #1a1208 100%);
+  color: var(--gold-light);
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,147,42,0.12), transparent, rgba(201,147,42,0.08));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+button:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+  box-shadow: 0 0 20px rgba(201,147,42,0.15), 0 4px 12px rgba(0,0,0,0.4);
+  transform: translateY(-1px);
+}
+
+button:hover::before { opacity: 1; }
+button:active { transform: translateY(0); }
+
+/* ── Botón Google ── */
+.google-btn {
+  background: var(--surface2);
+  border-color: var(--border);
+  color: var(--text-muted);
+  font-family: 'Crimson Text', serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.google-btn:hover {
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* ── Divider ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  margin: 4px 0;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Texto pequeño ── */
+.small-text {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ── Info del cliente ── */
+.cliente-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 20px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.cliente-info p {
+  padding: 13px 16px;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.cliente-info p:last-child { border-bottom: none; }
+
+.cliente-info strong {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.cliente-info span { color: var(--text); text-align: right; }
+
+/* ── Caja de descuento ── */
+.descuento-box {
+  margin-top: 24px;
+  background: linear-gradient(135deg, #1a1004, #251800);
+  border: 1px solid var(--gold-dim);
+  border-radius: 3px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.descuento-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,147,42,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.descuento-box h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.descuento-box p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+  position: relative;
+}
+
+.descuento-box strong { color: var(--gold-light); font-size: 1.1rem; }
+
+/* ── Botón cerrar sesión ── */
+.btn-logout {
+  margin-top: 24px;
+  width: 100%;
+  background: transparent;
+  border-color: var(--red);
+  color: #c9605a;
+  letter-spacing: 0.15em;
+}
+
+.btn-logout:hover {
+  border-color: #c9605a;
+  color: #e8807a;
+  box-shadow: 0 0 16px rgba(139,32,32,0.2);
+}
+
+/* ── Animación entrada ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive card ── */
+@media (max-width: 480px) {
+  .card { padding: 32px 24px; }
+  h1    { font-size: 1.45rem; }
+}
+
+
+/* ══════════════════════════════════════
+   NAVBAR — añadido para páginas de auth
+══════════════════════════════════════ */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  background: rgba(13, 11, 8, 0.97);
+  border-bottom: 1px solid #3a2e1e;
+  backdrop-filter: blur(4px);
+}
+
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.nav-logo span {
+  display: block;
+  font-size: 0.52rem;
+  font-weight: 400;
+  color: var(--copper);
+  letter-spacing: 0.3em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--text);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.22s ease;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-client-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text) !important;
+  transition: color 0.22s ease;
+  vertical-align: middle;
+}
+
+.nav-client-link:hover { color: var(--gold) !important; }
+
+.nav-client-link svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+
+.nav-logout-link {
+  opacity: 0.7;
+  color: var(--text) !important;
+}
+
+.nav-logout-link:hover {
+  color: #c9605a !important;
+  opacity: 1;
+}
+
+.nav-logout-link svg {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  flex-shrink: 0;
+}
+
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--copper);
+  color: var(--copper);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.25rem 0.6rem;
+}
+
+/* ── Navbar responsive ── */
+@media (max-width: 768px) {
+  .nav-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0; right: 0;
+    background: rgba(13, 11, 8, 0.98);
+    border-bottom: 1px solid #3a2e1e;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0;
+    gap: 0;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links li {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links li a,
+  .nav-links li .nav-client-link {
+    display: block;
+    width: 100%;
+    padding: 14px 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    border-bottom: 1px solid rgba(58, 46, 30, 0.5);
+    justify-content: center;
+  }
+
+  .nav-links li:last-child a { border-bottom: none; }
+
+  .lang-switcher { justify-content: center; padding: 10px 0; }
+}

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mr. Braz Steampunk Barbershop — La primera barbería steampunk del mundo. El Born, Barcelona. Reserva tu cita online." />
+  
+<title>Mr. Braz Steampunk Barbershop | Barcelona</title>
+<link rel="icon" type="image/svg+xml" href="steampunk_hat_favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Estilo mínimo para el botón de idioma -->
+  <style>
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .lang-switcher button {
+      background: transparent;
+      border: 1px solid rgba(184,115,51,0.4);
+      color: rgba(232,213,176,0.7);
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      padding: 3px 8px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .lang-switcher button:hover,
+    .lang-switcher button.active {
+      background: rgba(184,115,51,0.2);
+      border-color: #b87333;
+      color: #c9a84c;
+    }
+  </style>
+</head>
+<script>
+  window.addEventListener('scroll', () => {
+    document.querySelector('.nav-links').classList.remove('open');
+  }, { passive: true });
+
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.remove('open');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const navLinks = document.querySelector('.nav-links');
+    const navToggle = document.querySelector('.nav-toggle');
+    if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+      navLinks.classList.remove('open');
+    }
+  });
+</script>
+<body>
+
+  <!-- ══════════════════════════════════════
+       NAVEGACIÓN
+  ══════════════════════════════════════ -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      Mr. Braz
+      <span>Steampunk Barbershop · Barcelona</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="about.html" data-i18n="nav_about">Sobre Nosotros</a></li>
+      <li><a href="index.html#contacto" data-i18n="nav_contact">Contacto</a></li>
+
+      <!-- Selector de idioma -->
+      <li>
+        <div class="lang-switcher">
+          <button data-lang-btn="es" onclick="I18N.switch('es')" style="background:none; border:none; cursor:pointer; padding:4px;">
+            <img src="https://flagcdn.com/24x18/es.png" alt="Español" width="24" height="18">
+          </button>
+          <button data-lang-btn="en" onclick="I18N.switch('en')" style="background:none; border:none; cursor:pointer; padding:4px;">
+            <img src="https://flagcdn.com/24x18/gb.png" alt="English" width="24" height="18">
+          </button>
+        </div>
+      </li>
+
+      <!-- Área Cliente -->
+      <li id="nav-login-item">
+        <a href="login.html" class="nav-client-link">
+          <svg viewBox="0 0 24 24" aria-label="Área Cliente">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span data-i18n="nav_client">Área Cliente</span>
+        </a>
+      </li>
+
+      <li id="nav-logout-item" style="display:none;">
+        <a href="areacliente.html" class="nav-client-link" id="nav-user-name" data-i18n="nav_account">Mi Cuenta</a>
+      </li>
+      <li id="nav-logout-btn-item" style="display:none;">
+        <a href="#" class="nav-client-link nav-logout-link" id="navLogoutBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/>
+          </svg>
+          <span data-i18n="nav_logout">Cerrar sesión</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- HERO = CARRUSEL A PANTALLA COMPLETA -->
+  <section id="carrusel" style="padding: 0; margin-top: 64px;">
+    <div style="position: relative; width: 100%; height: 70vh; overflow: hidden; background: #0d0705;">
+      <div id="cs-slides"></div>
+      <button class="cs-btn cs-prev" id="csPrev" aria-label="Anterior">‹</button>
+      <button class="cs-btn cs-next" id="csNext" aria-label="Siguiente">›</button>
+      <div class="cs-dots" id="csDots"></div>
+    </div>
+  </section>
+
+  <!-- TEXTO DEBAJO -->
+  <div style="text-align: center; padding: 3rem 2rem 2rem; background: var(--deep-dark); border-bottom: 1px solid rgba(184,115,51,0.2);">
+    <p style="font-family:'Cinzel',serif; font-size:0.6rem; letter-spacing:0.45em; color:var(--copper); text-transform:uppercase; margin-bottom:0.8rem;">
+      Carrer de les Basses de Sant Pere, 9 · El Born · Barcelona
+    </p>
+    <h1 style="font-family:'Cinzel',serif; font-size:clamp(2rem,6vw,4.5rem); font-weight:900; color:var(--gold); letter-spacing:0.04em; text-transform:uppercase; line-height:1.1; margin:0 0 0.6rem;"
+        data-i18n="hero_title">
+      Mr. Braz · Steampunk Barbershop
+    </h1>
+    <p style="font-family:'Crimson Text',serif; font-size:1.1rem; font-style:italic; color:rgba(232,213,176,0.65);"
+       data-i18n="hero_subtitle">
+      La primera barbería steampunk del mundo
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      const archivos = [
+        'video1.mp4','video2.mp4','Reels.mov',
+        'foto1.JPG','foto2.JPG','foto3.JPG','foto4.JPG',
+        'foto5.JPG','foto6.JPG','foto7.JPG','foto8.jpg','foto9.jpg'
+      ];
+      const slides = document.getElementById('cs-slides');
+      const dots   = document.getElementById('csDots');
+      const total  = archivos.length;
+      let current  = 0, timer;
+
+      archivos.forEach((archivo, i) => {
+        const div = document.createElement('div');
+        div.className = 'cs-slide' + (i === 0 ? ' active' : '');
+        div.id = 'cs-' + i;
+        const ext = archivo.split('.').pop().toLowerCase();
+        if (ext === 'mp4' || ext === 'mov') {
+          div.innerHTML = `<video autoplay muted loop playsinline><source src="imagenes/${archivo}"></video>`;
+        } else {
+          div.innerHTML = `<img src="imagenes/${archivo}" alt="" loading="lazy">`;
+        }
+        slides.appendChild(div);
+        const d = document.createElement('button');
+        d.className = 'cs-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', 'Slide ' + (i + 1));
+        d.addEventListener('click', () => goTo(i));
+        dots.appendChild(d);
+      });
+
+      function goTo(n) {
+        document.getElementById('cs-' + current).classList.remove('active');
+        dots.children[current].classList.remove('active');
+        current = (n + total) % total;
+        document.getElementById('cs-' + current).classList.add('active');
+        dots.children[current].classList.add('active');
+        resetTimer();
+      }
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => goTo(current + 1), 5000);
+      }
+      document.getElementById('csPrev').addEventListener('click', () => goTo(current - 1));
+      document.getElementById('csNext').addEventListener('click', () => goTo(current + 1));
+      resetTimer();
+    })();
+  </script>
+
+  <!-- ══════════════════════════════════════
+       BANNER DESCUENTO
+  ══════════════════════════════════════ -->
+  <div id="discount-banner" style="display:none; background: linear-gradient(135deg, #1a0f0a, #2a1a08); border-top: 1px solid #b87333; border-bottom: 1px solid #b87333; padding: 12px 2rem; text-align: center;">
+    <p style="font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.3em; color: #c9a84c; text-transform: uppercase; margin: 0;"
+       data-i18n="discount_banner">
+      ✦ Descuento de cliente activo — <strong style="color: #f0d080;">15% de descuento</strong> en todos los servicios ✦
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       CONTACTO
+  ══════════════════════════════════════ -->
+  <section id="contacto">
+    <div class="container">
+      <p class="section-label" data-i18n="contact_label">✦ Encuéntranos</p>
+      <h2 class="section-title" data-i18n="contact_title">Contacto</h2>
+      <div class="section-line"></div>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-label" data-i18n="contact_address">Dirección</div>
+          <div class="contact-value" data-i18n-html="contact_address_value">
+            Carrer de les Basses<br>de Sant Pere, 9<br>08003 Barcelona
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🚇</div>
+          <div class="contact-label" data-i18n="contact_metro">Metro</div>
+          <div class="contact-value" data-i18n-html="contact_metro_value">
+            Arc de Triomf · L1<br>5 min a pie · El Born
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-label" data-i18n="contact_whatsapp">WhatsApp</div>
+          <div class="contact-value">
+            <a href="https://wa.me/34644625575" target="_blank" rel="noopener">644 62 55 75</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📷</div>
+          <div class="contact-label" data-i18n="contact_instagram">Instagram</div>
+          <div class="contact-value">
+            <a href="https://instagram.com/mrbraz.barber" target="_blank" rel="noopener">@mrbraz.barber</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-label" data-i18n="contact_hours">Horario</div>
+          <div class="contact-value" data-i18n-html="contact_hours_value">
+            Lun – Sáb: 10:00 – 20:00<br>Domingo: Cerrado
+          </div>
+        </div>
+      </div>
+
+      <div class="map-wrapper">
+        <iframe
+          title="Ubicación de Mr. Braz Steampunk Barbershop"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2993.5560297613696!2d2.180278!3d41.386201!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4a2d13a56e8fd%3A0x9a6d6e5d5ae3bdef!2sCarrer%20de%20les%20Basses%20de%20Sant%20Pere%2C%209%2C%2008003%20Barcelona!5e0!3m2!1ses!2ses!4v1680000000000"
+          width="100%" height="320"
+          style="border:0; display:block;"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer>
+    <div class="footer-logo">Mr. Braz ✦ Steampunk Barbershop</div>
+    <p class="footer-ornament" aria-hidden="true">⚙ ✦ ⚙</p>
+    <p class="footer-copy" data-i18n="footer_address">Carrer de les Basses de Sant Pere, 9 · 08003 Barcelona</p>
+    <p class="footer-copy" data-i18n="footer_rights">© 2025 Mr. Braz Steampunk Barbershop. Todos los derechos reservados.</p>
+  </footer>
+
+<!-- FAB -->
+  <button class="fab" id="fabBtn">
+    <span class="fab-open">
+      <span class="fab-scissor">✂</span>
+      <span class="fab-text" data-i18n="fab_text">BOOK NOW</span>
+      <span class="fab-scissor right">✂</span>
+    </span>
+    <span class="fab-close">✕</span>
+  </button>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Drawer -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h2 data-i18n="drawer_title">Mr. Braz Barbershop</h2>
+      <button class="close-btn" id="closeBtn">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="panel-tabs">
+        <button class="panel-tab active" id="tabNew" onclick="switchTab('new')" data-i18n="drawer_tab_new">Nueva Reserva</button>
+      </div>
+
+      <div id="newBookingPanel">
+
+        <div class="step-indicator" id="stepIndicator">
+          <div class="step-dot active" id="dot1"></div>
+          <div class="step-dot" id="dot2"></div>
+          <div class="step-dot" id="dot3"></div>
+          <div class="step-dot" id="dot4"></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step active" id="step1">
+          <div class="step-title" data-i18n="step1_title">Elige un servicio</div>
+
+          <div id="drawer-discount-banner" style="display:none; background:#fffbf0; border:1px solid #d4a843; border-radius:8px; padding:10px 14px; margin-bottom:14px; font-size:12px; color:#7a5a00; text-align:center;"
+               data-i18n="drawer_discount">
+            ✦ Cliente registrado — <strong>15% de descuento aplicado</strong>
+          </div>
+
+          <button class="service-card" data-service="VIP Elijah Experience" data-price="90" data-duration="60">
+            <strong>VIP Elijah Experience</strong>
+            <div class="meta">
+              <span>60 min</span>
+              <span class="price">
+                <span class="price-original" style="text-decoration:line-through; color:#aaa; margin-right:4px; display:none;">€90.00</span>
+                <span class="price-final">€90.00</span>
+              </span>
+            </div>
+          </button>
+
+          <button class="service-card" data-service="Haircut + Hot Towel Shave" data-price="50" data-duration="60">
+            <strong>Haircut + Hot Towel Shave</strong>
+            <div class="meta">
+              <span>60 min</span>
+              <span class="price">
+                <span class="price-original" style="text-decoration:line-through; color:#aaa; margin-right:4px; display:none;">€50.00</span>
+                <span class="price-final">€50.00</span>
+              </span>
+            </div>
+          </button>
+
+          <button class="service-card" data-service="Restyling" data-price="45" data-duration="45">
+            <strong>Restyling</strong>
+            <div class="meta">
+              <span>45 min</span>
+              <span class="price">
+                <span class="price-original" style="text-decoration:line-through; color:#aaa; margin-right:4px; display:none;">€45.00</span>
+                <span class="price-final">€45.00</span>
+              </span>
+            </div>
+          </button>
+
+          <button class="cta-btn" id="toStep2Btn" disabled data-i18n="btn_datetime">Elegir Fecha y Hora</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" id="step2">
+          <button class="back-btn" onclick="goToStep(1)" data-i18n="back_btn">← Volver</button>
+          <div class="step-title" data-i18n="step2_title">Elige una fecha</div>
+
+          <div class="cal-nav">
+            <button id="prevMonth">‹</button>
+            <span id="calLabel"></span>
+            <button id="nextMonth">›</button>
+          </div>
+
+          <div class="weekdays">
+            <span data-i18n="cal_mo">Lu</span>
+            <span data-i18n="cal_tu">Ma</span>
+            <span data-i18n="cal_we">Mi</span>
+            <span data-i18n="cal_th">Ju</span>
+            <span data-i18n="cal_fr">Vi</span>
+            <span data-i18n="cal_sa">Sá</span>
+            <span data-i18n="cal_su">Do</span>
+          </div>
+
+          <div class="cal-grid" id="calGrid"></div>
+
+          <div class="time-section" id="timeSection" style="display:none;">
+            <div class="time-label" id="timeLabel"></div>
+            <div class="time-grid" id="timeGrid"></div>
+          </div>
+
+          <button class="cta-btn" id="toStep3Btn" disabled style="margin-top:20px;" data-i18n="btn_continue">Continuar</button>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" id="step3">
+          <button class="back-btn" onclick="goToStep(2)" data-i18n="back_btn">← Volver</button>
+          <div class="step-title" data-i18n="step3_title">Tus datos</div>
+
+          <div class="summary-card" id="summaryCard"></div>
+
+          <input type="text"  id="clientName"  data-i18n-placeholder="input_name"  placeholder="Nombre completo"    autocomplete="name">
+          <input type="tel"   id="clientPhone" data-i18n-placeholder="input_phone" placeholder="Número de teléfono" inputmode="tel" autocomplete="tel">
+          <input type="email" id="clientEmail" data-i18n-placeholder="input_email" placeholder="Correo electrónico" inputmode="email" autocomplete="email">
+
+          <button class="cta-btn" id="confirmBtn" data-i18n="btn_confirm">Continuar</button>
+        </div>
+
+        <!-- Step 4 — Método de pago -->
+        <div class="step" id="step4">
+          <button class="back-btn" onclick="goToStep(3)">← Volver</button>
+          <div class="step-title">Elige cómo pagar</div>
+
+          <div class="summary-card" id="paymentSummaryCard"></div>
+
+          <button class="service-card" id="payCardBtn" style="margin-bottom:10px;">
+            <strong>💳 Pagar con tarjeta</strong>
+            <div class="meta"><span>Redirige a Stripe — pago seguro</span></div>
+          </button>
+
+          <button class="service-card" id="payCashBtn">
+            <strong>💵 Pagar en efectivo</strong>
+            <div class="meta"><span>Pagas en el barbershop el día de la cita</span></div>
+          </button>
+        </div>
+
+        <!-- Step 5 — Confirmación -->
+        <div class="step" id="step5">
+          <div class="success-view">
+            <div class="success-icon">✓</div>
+            <h3 data-i18n="step4_success">¡Reserva confirmada!</h3>
+            <p id="successMsg"></p>
+            <button class="cta-btn" onclick="startNewBooking()" data-i18n="step4_another">Reservar otra cita</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Supabase ── -->
+  <script type="module">    
+    import { supabase } from "./js/supabase-config.js";
+    const DESCUENTO = 0.15;
+    const { data: { session } } = await supabase.auth.getSession();
+
+    if (session) {
+      document.getElementById('nav-login-item').style.display     = 'none';
+      document.getElementById('nav-logout-item').style.display    = 'list-item';
+      document.getElementById('nav-logout-btn-item').style.display = 'list-item';
+
+      const { data: perfil } = await supabase
+        .from('profiles')
+        .select('nombre, telefono, email')
+        .eq('id', session.user.id)
+        .single();
+
+      if (perfil?.nombre) {
+        document.getElementById('nav-user-name').textContent = perfil.nombre.split(' ')[0];
+      }
+
+      const nameInput  = document.getElementById('clientName');
+      const phoneInput = document.getElementById('clientPhone');
+      const emailInput = document.getElementById('clientEmail');
+
+      if (nameInput  && perfil?.nombre)   nameInput.value  = perfil.nombre;
+      if (phoneInput && perfil?.telefono) phoneInput.value = perfil.telefono;
+      if (emailInput)                     emailInput.value = session.user.email || '';
+
+      if (nameInput)  nameInput.setAttribute('readonly', true);
+      if (phoneInput) phoneInput.setAttribute('readonly', true);
+      if (emailInput) emailInput.setAttribute('readonly', true);
+
+      document.getElementById('discount-banner').style.display       = 'block';
+      document.getElementById('drawer-discount-banner').style.display = 'block';
+
+      document.querySelectorAll('.service-card').forEach(card => {
+        const precioOriginal  = parseFloat(card.dataset.price);
+        const precioDescuento = precioOriginal * (1 - DESCUENTO);
+        card.dataset.price = precioDescuento.toFixed(2);
+        const original = card.querySelector('.price-original');
+        const final    = card.querySelector('.price-final');
+        if (original && final) {
+          original.style.display = 'inline';
+          original.textContent   = `€${precioOriginal.toFixed(2)}`;
+          final.textContent      = `€${precioDescuento.toFixed(2)}`;
+          final.style.color      = '#d4a843';
+        }
+      });
+
+      document.getElementById('navLogoutBtn').addEventListener('click', async (e) => {
+        e.preventDefault();
+        await supabase.auth.signOut();
+        window.location.reload();
+      });
+    }
+  </script>
+
+  <!-- i18n — debe ir ANTES de booknow.js -->
+  <script src="i18n.js"></script>
+  <script src="js/booknow.js"></script>
+</body>
+</html>

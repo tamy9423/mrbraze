@@ -1,0 +1,20 @@
+{
+  "name": "mrbraz-google-calendar-booking",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.7",
+    "express": "^4.22.2",
+    "googleapis": "^144.0.0"
+  },
+  "description": "Este backend recibe una reserva desde `booknow.js` y crea un evento directamente en el calendario de Google usando la Google Calendar API. No hace falta que el usuario haga nada — el evento se crea automáticamente al confirmar la reserva.",
+  "main": "server.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

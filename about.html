@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre Nosotros — Mr. Braz Steampunk Barbershop</title>
+  <link rel="icon" type="image/svg+xml" href="steampunk_hat_favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      Mr. Braz
+      <span>Steampunk Barbershop · Barcelona</span>
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>
+    <ul class="nav-links">
+      <li><a href="about.html" data-i18n="nav_about">Sobre Nosotros</a></li>
+      <li><a href="index.html#contacto" data-i18n="nav_contact">Contacto</a></li>
+
+      <!-- Selector de idioma -->
+      <li>
+        <div class="lang-switcher">
+          <button data-lang-btn="es" onclick="I18N.switch('es')" style="background:none; border:none; cursor:pointer; padding:4px;">
+            <img src="https://flagcdn.com/24x18/es.png" alt="Español" width="24" height="18">
+          </button>
+          <button data-lang-btn="en" onclick="I18N.switch('en')" style="background:none; border:none; cursor:pointer; padding:4px;">
+            <img src="https://flagcdn.com/24x18/gb.png" alt="English" width="24" height="18">
+          </button>
+        </div>
+      </li>
+
+      <li id="nav-login-item">
+        <a href="login.html" class="nav-client-link">
+          <svg viewBox="0 0 24 24" aria-label="Área Cliente">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          <span data-i18n="nav_client">Área Cliente</span>
+        </a>
+      </li>
+      <li id="nav-logout-item" style="display:none;">
+        <a href="areacliente.html" class="nav-client-link" id="nav-user-name" data-i18n="nav_account">Mi Cuenta</a>
+      </li>
+      <li id="nav-logout-btn-item" style="display:none;">
+        <a href="#" class="nav-client-link nav-logout-link" id="navLogoutBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/>
+          </svg>
+          <span data-i18n="nav_logout">Cerrar sesión</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="about-hero">
+    <div class="about-hero-gear" aria-hidden="true">⚙</div>
+    <div class="about-hero-content">
+      <div class="about-hero-badge" data-i18n="about_badge">✦ Nuestra Historia ✦</div>
+      <h1 data-i18n-html="about_h1">Sobre<br>Mr. Braz</h1>
+      <div class="about-hero-divider" aria-hidden="true">⚙</div>
+      <p class="about-hero-sub" data-i18n="about_hero_sub">Donde el arte del siglo XIX se fusiona con el estilo de hoy</p>
+    </div>
+  </header>
+
+  <!-- HISTORIA -->
+  <section id="historia">
+    <div class="container">
+      <div class="story-grid">
+        <div class="story-text">
+          <p class="section-label" data-i18n="about_origin_label">✦ El Origen</p>
+          <h2 class="section-title" data-i18n-html="about_origin_title">Una Visión<br>Hecha Realidad</h2>
+          <div class="section-line"></div>
+          <p data-i18n="about_origin_p1">Todo comenzó con una obsesión: la creencia de que una barbería podía ser mucho más que un lugar donde cortarse el pelo. En 2018, Mr. Braz abrió sus puertas en el corazón de El Born, Barcelona, con una idea que nadie había llevado a cabo antes — la primera barbería steampunk del mundo.</p>
+          <p data-i18n="about_origin_p2">El concepto nació de la fascinación de su fundador, Braz Santos, por la era victoriana y la estética retrofuturista. Engranajes de cobre, máquinas de vapor decorativas, cuero envejecido y madera oscura conviven con las mejores técnicas de barbería contemporánea. El resultado es una experiencia sensorial que transporta a cada cliente a otra época.</p>
+          <p data-i18n="about_origin_p3">Desde el primer día, la filosofía ha sido la misma: cada visita es un ritual, no un trámite. Cada corte, una obra de arte. Cada cliente, un caballero merecedor de lo mejor.</p>
+        </div>
+        <div class="story-visual">
+          <div class="story-emblem">
+            <div class="story-emblem-year">2018</div>
+            <div class="story-emblem-label" data-i18n="about_founded">✦ Fundada en Barcelona ✦</div>
+            <div class="story-emblem-gear">⚙ ✦ ⚙</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CIFRAS -->
+  <section class="stats-section" style="padding: 0; border-top: 1px solid rgba(184,115,51,0.18);">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">+6</div>
+          <div class="stat-label" data-i18n="about_stat1">Años de historia</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">+12k</div>
+          <div class="stat-label" data-i18n="about_stat2">Clientes atendidos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">4</div>
+          <div class="stat-label" data-i18n="about_stat3">Maestros barberos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">#1</div>
+          <div class="stat-label" data-i18n="about_stat4">Barbería Steampunk</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section id="valores">
+    <div class="container">
+      <p class="section-label" data-i18n="about_values_label">✦ Lo Que Nos Mueve</p>
+      <h2 class="section-title" data-i18n="about_values_title">Nuestros Pilares</h2>
+      <div class="section-line"></div>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-number">01</div>
+          <div class="pillar-title" data-i18n="about_p1_title">Artesanía Auténtica</div>
+          <p class="pillar-desc" data-i18n="about_p1_desc">Cada corte es ejecutado con técnicas tradicionales perfeccionadas durante siglos, combinadas con las tendencias más actuales. No usamos atajos; usamos oficio.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-number">02</div>
+          <div class="pillar-title" data-i18n="about_p2_title">Experiencia Inmersiva</div>
+          <p class="pillar-desc" data-i18n="about_p2_desc">Desde el momento en que cruzas la puerta, entras en otro mundo. El ambiente, los aromas, los sonidos y los detalles han sido diseñados para que el tiempo se detenga.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-number">03</div>
+          <div class="pillar-title" data-i18n="about_p3_title">Productos de Élite</div>
+          <p class="pillar-desc" data-i18n="about_p3_desc">Trabajamos exclusivamente con productos premium de origen artesanal: pomadas, aceites y bálsamos seleccionados de los mejores proveedores europeos y americanos.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-number">04</div>
+          <div class="pillar-title" data-i18n="about_p4_title">Comunidad & Respeto</div>
+          <p class="pillar-desc" data-i18n="about_p4_desc">Somos parte de El Born. Respetamos a cada cliente, cada historia, cada estilo. Aquí no hay juicios — solo buena conversación y trabajo bien hecho.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo">
+    <div class="container">
+      <p class="section-label" data-i18n="about_team_label">✦ Los Artesanos</p>
+      <h2 class="section-title" data-i18n="about_team_title">Nuestro Equipo</h2>
+      <div class="section-line"></div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">✂</div>
+          <div class="team-info">
+            <div class="team-name">Braz Santos</div>
+            <div class="team-role" data-i18n="about_braz_role">✦ Fundador & Master Barber ✦</div>
+            <p class="team-bio" data-i18n="about_braz_bio">Nacido en Oporto, criado en Barcelona. Con más de 15 años de experiencia en barbería clásica, Braz es el alma y el ingenio detrás de cada detalle del local. Su especialidad es el afeitado con navaja y los cortes clásicos con toque moderno.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">⚙</div>
+          <div class="team-info">
+            <div class="team-name">Mateo Vidal</div>
+            <div class="team-role" data-i18n="about_mateo_role">✦ Senior Barber ✦</div>
+            <p class="team-bio" data-i18n="about_mateo_bio">Formado en Londres y Milán, Mateo aporta una visión cosmopolita al equipo. Experto en fades y degradados, domina tanto el estilo más urbano como el corte más clásico. Sus manos son quirúrgicas.</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">✦</div>
+          <div class="team-info">
+            <div class="team-name">Lucía Ferrer</div>
+            <div class="team-role" data-i18n="about_lucia_role">✦ Barber & Stylist ✦</div>
+            <p class="team-bio" data-i18n="about_lucia_bio">La primera mujer en unirse al equipo y una de las más talentosas. Lucía especialista en tratamientos de barba y cortes texturizados. Premio al Mejor Corte Creativo en el Barcelona Barber Festival 2023.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" class="cta-section">
+    <div class="container">
+      <p class="section-label" data-i18n="about_cta_label">✦ Te Esperamos</p>
+      <h2 class="section-title" data-i18n="about_cta_title">Ven a Conocernos</h2>
+      <div class="section-line"></div>
+      <p class="cta-text" data-i18n="about_cta_text">Más de seis años después de abrir nuestras puertas, seguimos siendo el mismo taller de siempre: íntimo, honesto y apasionado. Reserva tu cita y únete a la experiencia.</p>
+      <div class="cta-buttons">
+        <a href="index.html#contacto" class="btn-outline" data-i18n="about_cta_btn">Cómo llegar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Mr. Braz ✦ Steampunk Barbershop</div>
+    <p class="footer-ornament" aria-hidden="true">⚙ ✦ ⚙</p>
+    <p class="footer-copy" data-i18n="footer_address">Carrer de les Basses de Sant Pere, 9 · 08003 Barcelona</p>
+    <p class="footer-copy" data-i18n="footer_rights">© 2025 Mr. Braz Steampunk Barbershop. Todos los derechos reservados.</p>
+  </footer>
+
+  <button class="fab" id="fabBtn">
+    <span class="fab-open">
+      <span class="fab-scissor">✂</span>
+      <span class="fab-text" data-i18n="fab_text">RESERVAR</span>
+      <span class="fab-scissor right">✂</span>
+    </span>
+    <span class="fab-close">✕</span>
+  </button>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h2 data-i18n="drawer_title">Mr. Braz Barbershop</h2>
+      <button class="close-btn" id="closeBtn">×</button>
+    </div>
+    <div class="drawer-body">
+      <div class="panel-tabs">
+        <button class="panel-tab active" id="tabNew" onclick="switchTab('new')" data-i18n="drawer_tab_new">Nueva Reserva</button>
+      </div>
+      <div id="newBookingPanel">
+        <div class="step-indicator" id="stepIndicator">
+          <div class="step-dot active" id="dot1"></div>
+          <div class="step-dot" id="dot2"></div>
+          <div class="step-dot" id="dot3"></div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step active" id="step1">
+          <div class="step-title" data-i18n="step1_title">Elige un servicio</div>
+          <button class="service-card" data-service="VIP Elijah Experience" data-price="90" data-duration="60">
+            <strong>VIP Elijah Experience</strong>
+            <div class="meta"><span>60 min</span><span class="price">€90.00</span></div>
+          </button>
+          <button class="service-card" data-service="Haircut + Hot Towel Shave" data-price="50" data-duration="60">
+            <strong>Haircut + Hot Towel Shave</strong>
+            <div class="meta"><span>60 min</span><span class="price">€50.00</span></div>
+          </button>
+          <button class="service-card" data-service="Restyling" data-price="45" data-duration="45">
+            <strong>Restyling</strong>
+            <div class="meta"><span>45 min</span><span class="price">€45.00</span></div>
+          </button>
+          <button class="cta-btn" id="toStep2Btn" disabled data-i18n="btn_datetime">Elegir Fecha y Hora</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" id="step2">
+          <button class="back-btn" onclick="goToStep(1)" data-i18n="back_btn">← Volver</button>
+          <div class="step-title" data-i18n="step2_title">Elige una fecha</div>
+          <div class="cal-nav">
+            <button id="prevMonth">‹</button>
+            <span id="calLabel"></span>
+            <button id="nextMonth">›</button>
+          </div>
+          <div class="weekdays">
+            <span data-i18n="cal_mo">Lu</span><span data-i18n="cal_tu">Ma</span><span data-i18n="cal_we">Mi</span>
+            <span data-i18n="cal_th">Ju</span><span data-i18n="cal_fr">Vi</span><span data-i18n="cal_sa">Sá</span><span data-i18n="cal_su">Do</span>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="time-section" id="timeSection" style="display:none;">
+            <div class="time-label" id="timeLabel"></div>
+            <div class="time-grid" id="timeGrid"></div>
+          </div>
+          <button class="cta-btn" id="toStep3Btn" disabled style="margin-top:20px;" data-i18n="btn_continue">Continuar</button>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" id="step3">
+          <button class="back-btn" onclick="goToStep(2)" data-i18n="back_btn">← Volver</button>
+          <div class="step-title" data-i18n="step3_title">Tus datos</div>
+          <div class="summary-card" id="summaryCard"></div>
+          <input type="text"  id="clientName"  data-i18n-placeholder="input_name"  placeholder="Nombre completo" autocomplete="name">
+          <input type="tel"   id="clientPhone" data-i18n-placeholder="input_phone" placeholder="Número de teléfono" inputmode="tel" autocomplete="tel">
+          <input type="email" id="clientEmail" data-i18n-placeholder="input_email" placeholder="Correo electrónico" inputmode="email" autocomplete="email">
+          <button class="cta-btn" id="confirmBtn" data-i18n="btn_confirm">Confirmar Reserva</button>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step" id="step4">
+          <div class="success-view">
+            <div class="success-icon">✓</div>
+            <h3 data-i18n="step4_success">¡Reserva confirmada!</h3>
+            <p id="successMsg"></p>
+            <button class="cta-btn" onclick="startNewBooking()" data-i18n="step4_another">Reservar otra cita</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- i18n ANTES que booknow.js -->
+  <script src="i18n.js"></script>
+  <script src="js/booknow.js"></script>
+</body>
+</html>

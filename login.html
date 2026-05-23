@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceso Cliente — Mr. Braz</title>
+<link rel="icon" type="image/svg+xml" href="steampunk_hat_favicon.svg">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    Mr. Braz
+    <span>Steampunk Barbershop · Barcelona</span>
+  </a>
+  <button class="nav-toggle" aria-label="Abrir menú" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li><a href="about.html" data-i18n="nav_about">Sobre Nosotros</a></li>
+    <li><a href="index.html#contacto" data-i18n="nav_contact">Contacto</a></li>
+    <li>
+      <div class="lang-switcher">
+        <button data-lang-btn="es" onclick="I18N.switch('es')" style="background:none;border:none;cursor:pointer;padding:4px;">
+          <img src="https://flagcdn.com/24x18/es.png" alt="Español" width="24" height="18">
+        </button>
+        <button data-lang-btn="en" onclick="I18N.switch('en')" style="background:none;border:none;cursor:pointer;padding:4px;">
+          <img src="https://flagcdn.com/24x18/gb.png" alt="English" width="24" height="18">
+        </button>
+      </div>
+    </li>
+    <li id="nav-login-item">
+      <a href="login.html" class="nav-client-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span data-i18n="nav_client">Área Cliente</span>
+      </a>
+    </li>
+    <li id="nav-logout-item" style="display:none;">
+      <a href="areacliente.html" class="nav-client-link" id="nav-user-name" data-i18n="nav_account">Mi Cuenta</a>
+    </li>
+    <li id="nav-logout-btn-item" style="display:none;">
+      <a href="#" class="nav-client-link nav-logout-link" id="navLogoutBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/></svg>
+        <span data-i18n="nav_logout">Cerrar sesión</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="card">
+
+    <div class="logo-area">
+      <div class="logo-symbol">⚙</div>
+      <h1>Mr. Braz</h1>
+      <p class="subtitle" data-i18n="login_subtitle">Área exclusiva para clientes</p>
+    </div>
+
+    <div class="ornament">✦</div>
+
+    <p class="section-label" data-i18n="login_google_label">Acceso con Google</p>
+
+    <button class="google-btn" id="btnGoogle" data-i18n="login_google_btn">
+      Continuar con Google
+    </button>
+
+    <div class="divider" data-i18n="login_or">o</div>
+
+    <div class="email-section">
+      <div class="field-group">
+        <label for="email" data-i18n="login_email_label">Correo electrónico</label>
+        <input type="email" id="email" data-i18n-placeholder="login_email_ph" placeholder="correo@ejemplo.com" required>
+      </div>
+      <button type="button" id="btnCodigo" data-i18n="login_send_btn">
+        Enviar código de acceso
+      </button>
+    </div>
+
+    <p class="small-text" data-i18n="login_hint">
+      Recibirás un código de 6 dígitos en tu correo para acceder sin contraseña.
+    </p>
+
+  </div>
+</div>
+
+<script type="module">
+import { supabase } from "./js/supabase-config.js";
+
+document.getElementById("btnGoogle").addEventListener("click", async function () {
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: window.location.origin + "/completar-perfil.html" }
+  });
+  if (error) alert(error.message);
+});
+
+document.getElementById("btnCodigo").addEventListener("click", async function () {
+  const email = document.getElementById("email").value.trim();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("Introduce un correo válido.");
+    return;
+  }
+  const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+  if (error) { alert(error.message); return; }
+  localStorage.setItem("clienteEmail", email);
+  localStorage.setItem("loginMetodo", "email");
+  alert("Código enviado correctamente.");
+  window.location.href = "verificar-codigo.html";
+});
+</script>
+
+<script src="i18n.js"></script>
+</body>
+</html>

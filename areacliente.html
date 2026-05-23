@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Área Cliente — Mr. Braz</title>
+<link rel="icon" type="image/svg+xml" href="steampunk_hat_favicon.svg">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">
+    Mr. Braz
+    <span>Steampunk Barbershop · Barcelona</span>
+  </a>
+  <button class="nav-toggle" aria-label="Abrir menú" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>
+  <ul class="nav-links">
+    <li><a href="about.html" data-i18n="nav_about">Sobre Nosotros</a></li>
+    <li><a href="index.html#contacto" data-i18n="nav_contact">Contacto</a></li>
+    <li>
+      <div class="lang-switcher">
+        <button data-lang-btn="es" onclick="I18N.switch('es')" style="background:none;border:none;cursor:pointer;padding:4px;">
+          <img src="https://flagcdn.com/24x18/es.png" alt="Español" width="24" height="18">
+        </button>
+        <button data-lang-btn="en" onclick="I18N.switch('en')" style="background:none;border:none;cursor:pointer;padding:4px;">
+          <img src="https://flagcdn.com/24x18/gb.png" alt="English" width="24" height="18">
+        </button>
+      </div>
+    </li>
+    <li id="nav-login-item">
+      <a href="login.html" class="nav-client-link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span data-i18n="nav_client">Área Cliente</span>
+      </a>
+    </li>
+    <li id="nav-logout-item" style="display:none;">
+      <a href="areacliente.html" class="nav-client-link" id="nav-user-name" data-i18n="nav_account">Mi Cuenta</a>
+    </li>
+    <li id="nav-logout-btn-item" style="display:none;">
+      <a href="#" class="nav-client-link nav-logout-link" id="navLogoutBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6a2 2 0 012 2v1"/></svg>
+        <span data-i18n="nav_logout">Cerrar sesión</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<div class="container">
+  <div class="card">
+
+    <div class="logo-area">
+      <div class="logo-symbol">⚙</div>
+      <h1 data-i18n="area_welcome">Bienvenido</h1>
+      <p class="subtitle" data-i18n="area_subtitle">Tu área personal en Mr. Braz</p>
+    </div>
+
+    <div class="ornament">✦</div>
+
+    <div class="cliente-info">
+      <p><strong data-i18n="area_name_label">Nombre</strong><span id="nombre"></span></p>
+      <p><strong data-i18n="area_email_label">Email</strong><span id="email"></span></p>
+      <p><strong data-i18n="area_phone_label">Teléfono</strong><span id="telefono"></span></p>
+    </div>
+
+    <div class="descuento-box">
+      <h2 data-i18n="area_discount_title">✦ Descuento Activado</h2>
+      <p data-i18n="area_discount_text">Tienes un 15% de descuento en todos los servicios.</p>
+    </div>
+
+    <button class="btn-logout" onclick="cerrarSesion()" data-i18n="area_logout_btn">
+      Cerrar sesión
+    </button>
+
+    <p class="small-text" id="countdown-text" style="margin-top:16px;">
+      <span data-i18n="area_redirect">Serás redirigido en</span>
+      <strong id="countdown">5</strong>
+      <span data-i18n="area_redirect2">segundos…</span>
+    </p>
+
+  </div>
+</div>
+
+<script type="module">
+import { supabase } from "./js/supabase-config.js";
+
+const { data: { session } } = await supabase.auth.getSession();
+if (!session) window.location.href = "login.html";
+
+const user = session.user;
+const { data: perfil, error } = await supabase.from("profiles").select("*").eq("id", user.id).single();
+if (error || !perfil) window.location.href = "completar-perfil.html";
+
+document.getElementById("nombre").textContent = perfil.nombre || "—";
+document.getElementById("email").textContent = perfil.email || user.email || "—";
+document.getElementById("telefono").textContent = perfil.telefono || "—";
+
+window.cerrarSesion = async function () {
+  await supabase.auth.signOut();
+  localStorage.clear();
+  window.location.href = "login.html";
+};
+
+let segundos = 5;
+const countdownEl = document.getElementById("countdown");
+const intervalo = setInterval(() => {
+  segundos--;
+  if (countdownEl) countdownEl.textContent = segundos;
+  if (segundos <= 0) { clearInterval(intervalo); window.location.href = "index.html"; }
+}, 1000);
+</script>
+
+<script src="i18n.js"></script>
+</body>
+</html>
